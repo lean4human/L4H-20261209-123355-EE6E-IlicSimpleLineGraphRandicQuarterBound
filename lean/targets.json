@@ -24,6 +24,30 @@
           "value": "本题考察将原图限制为简单图，是否足以使线图的 Randić 指数严格大于其顶点数的四分之一。它推广了备注 3.4(a) 所述的树的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The edge threshold excludes empty, one-vertex, and one-edge inputs and includes connected inputs with exactly two edges. Equality at the quarter bound makes the strict conclusion false.",
+        "correspondence": {
+          "conclusion": "The consequent is (Fintype.card F.edgeSet : ℝ) / 4 < IlicSimpleLineGraph.randic F.lineGraph, which is the source inequality R(L(F)) > |E(F)|/4.",
+          "correspondence": "The five frozen clauses map the source domain, edge threshold, ordinary line graph, Randić definition, and strict comparison one by one to the Lean target.",
+          "definitions": "F is a finite SimpleGraph, F.lineGraph is the ordinary line graph on F.edgeSet with adjacency from a shared endpoint, and randic is the unordered-edge sum of reciprocal square roots of endpoint-degree products.",
+          "hypotheses": "The formal premises are F.Connected and 2 ≤ Fintype.card F.edgeSet after installing the finite edge-set instance.",
+          "reviewer": "site-review-kGl73H5aYRW13X6Ox42xFJwKvE3HXps4fx7FxCcys4s",
+          "scope": "The target covers the second question of Problem 3.5 with the definitions of §1. The first question concerns a separate infimum over connected claw-free graphs.",
+          "source_statement": "The source is the second question of Problem 3.5 in Aleksandar Ilić, arXiv:2612.04870v1, printed and PDF page 5. It asks whether R(L(F)) > |E(F)|/4 holds for every finite connected simple graph F with at least two edges."
+        },
+        "dependencies": "The correspondence uses Mathlib SimpleGraph, Connected, lineGraph, finite edge sets and cardinalities, edgeFinset, Sym2.lift, degree, and Real.sqrt, as recorded in the clause audit.",
+        "domains": "Finite simple input graphs represented by a finite vertex type and SimpleGraph, with the line graph and Randić index evaluated on each admissible input.",
+        "evidence": {
+          "audit_sha256": "e407ebd3d3e5d3bd6ebdd3586eb5c037e19218549a84cc16e22315cb892710f0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c5df87ada3a203bc6bd831de51438be24513b69d1566112cc7c3c65d348fed3"
+        },
+        "nonvacuity": "The three-vertex path is a finite connected simple graph with exactly two edges. Its one-edge line graph has Randić index 1, so this input gives the comparison 1/2 < 1.",
+        "preparer": "site-publication-1bb3205c01123b60ad9443a1f93dd50c1b81605e",
+        "reviewer": "site-review-kGl73H5aYRW13X6Ox42xFJwKvE3HXps4fx7FxCcys4s",
+        "source_sha256": "70503373b79796203484cb516173f36f31761814e7a2664603026eec994191f0",
+        "target_digest": "513ef3083e0ec2b6cf5183a660471adca783ebcfb0cc656a2ceb501ffb17e5a1"
+      },
       "source": {
         "authors": [
           "Aleksandar Ilić"
@@ -34,7 +58,7 @@
         "revision": "1bb3205c01123b60ad9443a1f93dd50c1b81605e",
         "sha256": "70503373b79796203484cb516173f36f31761814e7a2664603026eec994191f0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "513ef3083e0ec2b6cf5183a660471adca783ebcfb0cc656a2ceb501ffb17e5a1"
     }
   }
