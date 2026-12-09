@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty, one-vertex and one-edge inputs are excluded by the edge count. The statement includes finite connected inputs with exactly two edges.",
+      "clause": "finite-connected-simple-domain",
+      "conclusion": "Every input satisfying the hypotheses is required to satisfy the strict Randić lower bound for its line graph.",
+      "definitions": "Fintype supplies a finite vertex set. SimpleGraph has symmetric, irreflexive adjacency and represents edges without multiplicity.",
+      "dependencies": "The finite vertex instance comes from Fintype V. Mathlib supplies SimpleGraph and its Connected predicate.",
+      "hypotheses": "F.Connected is a hypothesis on the input graph F. The same input must also have at least two edges.",
+      "nonvacuity": "The path on three vertices is a finite connected simple graph with exactly two edges, so the domain has an admissible member.",
+      "quantifiers": "The quantifier chooses a finite vertex type and every simple graph on that type. Any paper graph can be relabeled on Fin n.",
+      "scope_and_credit": "The finite simple graph convention appears in Ilić’s section 1. The connected input restriction is explicit in Problem 3.5, second question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Connected one-edge inputs are outside the problem. A connected graph with two edges has those edges sharing an endpoint.",
+      "clause": "at-least-two-input-edges",
+      "conclusion": "The edge count from the hypothesis is cast to the reals and divided by four on the lower side of the final comparison.",
+      "definitions": "F.edgeSet is the type of unordered edges of F. Its finite instance lets Fintype.card compute the edge count.",
+      "dependencies": "Fintype.ofFinite uses the finite edge subtype supplied by the finite input vertex type.",
+      "hypotheses": "The numeral two is a natural number. The weak inequality includes graphs with exactly two input edges.",
+      "nonvacuity": "The three-vertex path has edge-set cardinality two and satisfies the connectedness premise.",
+      "quantifiers": "The edge-count condition is tested for each F inside the universal quantification over finite simple graphs.",
+      "scope_and_credit": "The input threshold comes from the second sentence of Ilić’s Problem 3.5 on printed page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two edges of the three-vertex path form the two distinct vertices of a line graph with one edge.",
+      "clause": "ordinary-line-graph",
+      "conclusion": "The right side evaluates the index on F.lineGraph. Counting input edges on the left gives the order of this line graph.",
+      "definitions": "Mathlib’s SimpleGraph.lineGraph has input edges as vertices and joins distinct input edges with a common endpoint.",
+      "dependencies": "Mathlib.Combinatorics.SimpleGraph.LineGraph supplies the graph construction on F.edgeSet used by the target.",
+      "hypotheses": "An input edge in a connected F with at least two edges must meet another edge, so its line-graph vertex has positive degree.",
+      "nonvacuity": "The line graph of the three-vertex path has an adjacent pair, so the source adjacency clause applies.",
+      "quantifiers": "For each admissible F the argument of the index is the ordinary line graph of that same F.",
+      "scope_and_credit": "Section 1 specifies ordinary line-graph incidence. Remark 3.4(a) explains the scope of Ilić’s multigraph construction and leaves this simple-input question open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the line graph of the three-vertex path, the sum contains one term and both endpoint degrees are one.",
+      "clause": "randic-index",
+      "conclusion": "Applying the edge sum to F.lineGraph yields R(L(F)) with the degrees and edges of L(F).",
+      "definitions": "Sym2.lift uses a symmetric weight on the endpoints. The reciprocal square root is taken of the product of their degrees in X.",
+      "dependencies": "The target uses Mathlib degree on the finite neighbor set, edgeFinset for the edge sum, Sym2.lift and Real.sqrt.",
+      "hypotheses": "Each summed endpoint has degree at least one because it is incident to the edge being summed. For the admissible inputs the line graph has no isolated vertex.",
+      "nonvacuity": "That one-edge line graph gives a reciprocal square root of one, yielding R(L(F)) = 1.",
+      "quantifiers": "For each finite graph X passed to the index, the sum includes each unordered edge of X once.",
+      "scope_and_credit": "Ilić’s section 1 gives the Randić formula. The other indices introduced there, H and R′, are separate quantities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the quarter bound would make the strict comparison false. A strict reverse inequality also refutes it.",
+      "clause": "strict-quarter-comparison",
+      "conclusion": "Writing the quarter count on the left of < records the affirmative inequality R(L(F)) > |E(F)|/4.",
+      "definitions": "The real expression Fintype.card F.edgeSet divided by four is |E(F)|/4, also |V(L(F))|/4.",
+      "dependencies": "The inequality compares real numbers after coercing the finite edge-set cardinality. Source registration requires no proof of the inequality.",
+      "hypotheses": "The two premises concern F. The paper’s minimum-degree condition in Theorem 1.4 belongs to a separate proposition.",
+      "nonvacuity": "For the path with two edges, the concrete comparison is one half less than one. Admissible inputs therefore give actual numerical tests.",
+      "quantifiers": "The strict comparison is the consequent for every finite simple F satisfying connectedness and the minimum edge count.",
+      "scope_and_credit": "Ilić asks the universal inequality. Zhang and Wu give the tree bound cited in Remark 3.4(a). The fixed TrureTuring result refutes the full simple-input inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c5df87ada3a203bc6bd831de51438be24513b69d1566112cc7c3c65d348fed3",
+  "repository": "lean4human/L4H-20261209-123355-EE6E-IlicSimpleLineGraphRandicQuarterBound",
+  "reviewer_operation": "site-review-kGl73H5aYRW13X6Ox42xFJwKvE3HXps4fx7FxCcys4s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper’s section 1 sets the finite simple graph convention, defines the line graph by shared endpoints, and gives the Randić edge sum. The second question of Problem 3.5 on printed and PDF page 5 quantifies over connected simple inputs with at least two edges and asks the strict comparison with one quarter of the input edge count. The frozen manuscript and Lean proposition account for each clause. The first question in the same problem separately asks for the infimum over connected claw-free graphs. Remark 3.4(a) gives the attribution for the tree bound and identifies the scope of Ilić’s multigraph construction.",
+  "source_digest": "70503373b79796203484cb516173f36f31761814e7a2664603026eec994191f0",
+  "target_id": "proposition"
+}
