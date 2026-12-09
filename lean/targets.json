@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-123355-EE6E-IlicSimpleLineGraphRandicQuarterBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite connected simple graph $F$ with at least two edges, is $R(L(F)) > |E(F)|/4$?",
+          "title": "Ilić’s Problem 3.5, second question, on the Randić index of line graphs of simple graphs",
+          "value": "The question tests whether requiring a simple input graph suffices for the strict quarter-order bound on the Randić index of its line graph. It extends the tree case discussed in Remark 3.4(a)."
+        },
+        "zh": {
+          "statement": "对任意至少有两条边的有限连通简单图 $F$，是否都有 $R(L(F)) > |E(F)|/4$？",
+          "title": "简单图的线图的 Randić 指数下界（Ilić 问题 3.5 第二问）",
+          "value": "本题考察将原图限制为简单图，是否足以使线图的 Randić 指数严格大于其顶点数的四分之一。它推广了备注 3.4(a) 所述的树的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aleksandar Ilić"
+        ],
+        "locator": "arXiv:2612.04870v1. §3, p. 5 (PDF page 5), Problem 3.5, second question. See §1, p. 1 for the definitions of a line graph and the Randić index. 第 3 节，第 5 页（PDF 第 5 页），问题 3.5 的第二问。线图与 Randić 指数的定义见第 1 节第 1 页。",
+        "path": "README.md",
+        "prior_credit": "Aleksandar Ilić poses the question. Zhang and Wu prove the bound for trees, as recalled in Remark 3.4(a). Ilić’s Theorem 1.5 and Remark 3.4(a) give counterexamples among line graphs of multigraphs. The fixed TrureTuring dossier records a refutation for simple input graphs under IlicSimpleLineRandicRefutation.result.",
+        "revision": "1bb3205c01123b60ad9443a1f93dd50c1b81605e",
+        "sha256": "70503373b79796203484cb516173f36f31761814e7a2664603026eec994191f0"
+      },
+      "state": "preparing",
+      "target_digest": "513ef3083e0ec2b6cf5183a660471adca783ebcfb0cc656a2ceb501ffb17e5a1"
+    }
+  }
 }
