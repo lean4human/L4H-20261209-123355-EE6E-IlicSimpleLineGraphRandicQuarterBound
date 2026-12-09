@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite connected simple graph $F$ with at least two edges, is $R(L(F)) > |E(F)|/4$?",
+      "id": "finite-connected-simple-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] (F : SimpleGraph V),\n    letI := Fintype.ofFinite F.edgeSet\n    F.Connected → 2 ≤ Fintype.card F.edgeSet →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite connected simple graph $F$ with at least two edges, is $R(L(F)) > |E(F)|/4$?",
+      "id": "at-least-two-input-edges",
+      "lean_fragment": "letI := Fintype.ofFinite F.edgeSet\n    F.Connected → 2 ≤ Fintype.card F.edgeSet →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The line graph $L(F)$ has vertex set $E(F)$. Two distinct vertices of $L(F)$ are adjacent exactly when the corresponding edges of $F$ share an endpoint.",
+      "id": "ordinary-line-graph",
+      "lean_fragment": "(Fintype.card F.edgeSet : ℝ) / 4 < IlicSimpleLineGraph.randic F.lineGraph",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $X$, write $d_X(u)$ for the degree of $u$ in $X$ and define $R(X)=\\sum_{\\{u,v\\}\\in E(X)}1/\\sqrt{d_X(u)d_X(v)}$, summing over unordered edges.",
+      "id": "randic-index",
+      "lean_fragment": "exact ∑ e ∈ G.edgeFinset,\n    Sym2.lift ⟨fun u v : V =>\n      1 / Real.sqrt ((IlicSimpleLineGraph.degree G u : ℝ) * IlicSimpleLineGraph.degree G v),\n      fun u v => congrArg (fun t : ℝ => 1 / Real.sqrt t)\n        (mul_comm (IlicSimpleLineGraph.degree G u : ℝ) (IlicSimpleLineGraph.degree G v))⟩ e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite connected simple graph $F$ with at least two edges, is $R(L(F)) > |E(F)|/4$?",
+      "id": "strict-quarter-comparison",
+      "lean_fragment": "(Fintype.card F.edgeSet : ℝ) / 4 < IlicSimpleLineGraph.randic F.lineGraph",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1bb3205c01123b60ad9443a1f93dd50c1b81605e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the universal inequality R(L(F)) > |E(F)|/4 using the ordinary line graph and the unordered-edge Randić sum of §1. The recorded TrureTuring result refutes the proposition with a connected simple input graph with 1,337,720,832 edges.",
+      "credit": "Aleksandar Ilić poses Problem 3.5 and gives the graph and index definitions in §1 of arXiv:2612.04870v1. Remark 3.4(a) credits Zhang and Wu for the tree bound. The refutation is recorded in the fixed TrureTuring declaration IlicSimpleLineRandicRefutation.result.",
+      "motivation": "After constructing counterexamples from multigraphs, Aleksandar Ilić asks whether the strict Randić quarter bound holds for line graphs of finite connected simple graphs with at least two edges. This is the second question of Problem 3.5 on printed and PDF page 5.",
+      "statement": "For every finite connected simple graph $F$ with at least two edges, is $R(L(F)) > |E(F)|/4$?",
+      "title": "Ilić’s Problem 3.5, second question, on the Randić index of line graphs of simple graphs"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题采用第 1 节的普通线图和无序边上的 Randić 求和，表达普遍不等式 R(L(F)) > |E(F)|/4。原评审记录的 TrureTuring 结果使用一个有 1,337,720,832 条边的连通简单图反驳该命题。",
+      "credit": "第 3.5 题及第 1 节的图与指数定义出自 Aleksandar Ilić 的 arXiv:2612.04870v1。注 3.4(a) 将树上的下界归于 Zhang 和 Wu。反驳见冻结的 TrureTuring 声明 IlicSimpleLineRandicRefutation.result。",
+      "motivation": "Aleksandar Ilić 给出多重图的线图反例后，进一步问：对于至少有两条边的每个有限连通简单图，其线图的 Randić 指数是否严格大于输入边数的四分之一？这是印刷页与 PDF 第 5 页上第 3.5 题的第二问。",
+      "statement": "对任意至少有两条边的有限连通简单图 $F$，是否都有 $R(L(F)) > |E(F)|/4$？",
+      "title": "简单图的线图的 Randić 指数下界（Ilić 问题 3.5 第二问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-123355-EE6E-IlicSimpleLineGraphRandicQuarterBound",
+  "review_scope": {
+    "boundary_cases": "The edge threshold excludes empty, one-vertex, and one-edge inputs and includes connected inputs with exactly two edges. Equality at the quarter bound makes the strict conclusion false.",
+    "correspondence": {
+      "conclusion": "The consequent is (Fintype.card F.edgeSet : ℝ) / 4 < IlicSimpleLineGraph.randic F.lineGraph, which is the source inequality R(L(F)) > |E(F)|/4.",
+      "correspondence": "The five frozen clauses map the source domain, edge threshold, ordinary line graph, Randić definition, and strict comparison one by one to the Lean target.",
+      "definitions": "F is a finite SimpleGraph, F.lineGraph is the ordinary line graph on F.edgeSet with adjacency from a shared endpoint, and randic is the unordered-edge sum of reciprocal square roots of endpoint-degree products.",
+      "hypotheses": "The formal premises are F.Connected and 2 ≤ Fintype.card F.edgeSet after installing the finite edge-set instance.",
+      "reviewer": "site-review-kGl73H5aYRW13X6Ox42xFJwKvE3HXps4fx7FxCcys4s",
+      "scope": "The target covers the second question of Problem 3.5 with the definitions of §1. The first question concerns a separate infimum over connected claw-free graphs.",
+      "source_statement": "The source is the second question of Problem 3.5 in Aleksandar Ilić, arXiv:2612.04870v1, printed and PDF page 5. It asks whether R(L(F)) > |E(F)|/4 holds for every finite connected simple graph F with at least two edges."
+    },
+    "dependencies": "The correspondence uses Mathlib SimpleGraph, Connected, lineGraph, finite edge sets and cardinalities, edgeFinset, Sym2.lift, degree, and Real.sqrt, as recorded in the clause audit.",
+    "domains": "Finite simple input graphs represented by a finite vertex type and SimpleGraph, with the line graph and Randić index evaluated on each admissible input.",
+    "nonvacuity": "The three-vertex path is a finite connected simple graph with exactly two edges. Its one-edge line graph has Randić index 1, so this input gives the comparison 1/2 < 1.",
+    "preparer": "site-publication-1bb3205c01123b60ad9443a1f93dd50c1b81605e",
+    "reviewer": "site-review-kGl73H5aYRW13X6Ox42xFJwKvE3HXps4fx7FxCcys4s",
+    "source_sha256": "70503373b79796203484cb516173f36f31761814e7a2664603026eec994191f0",
+    "target_digest": "513ef3083e0ec2b6cf5183a660471adca783ebcfb0cc656a2ceb501ffb17e5a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aleksandar Ilić"
+    ],
+    "locator": "arXiv:2612.04870v1. §3, p. 5 (PDF page 5), Problem 3.5, second question. See §1, p. 1 for the definitions of a line graph and the Randić index. 第 3 节，第 5 页（PDF 第 5 页），问题 3.5 的第二问。线图与 Randić 指数的定义见第 1 节第 1 页。",
+    "path": "README.md",
+    "prior_credit": "Aleksandar Ilić poses the question. Zhang and Wu prove the bound for trees, as recalled in Remark 3.4(a). Ilić’s Theorem 1.5 and Remark 3.4(a) give counterexamples among line graphs of multigraphs. The fixed TrureTuring dossier records a refutation for simple input graphs under IlicSimpleLineRandicRefutation.result.",
+    "revision": "1bb3205c01123b60ad9443a1f93dd50c1b81605e",
+    "sha256": "70503373b79796203484cb516173f36f31761814e7a2664603026eec994191f0"
+  },
+  "source_digest": "70503373b79796203484cb516173f36f31761814e7a2664603026eec994191f0",
+  "sources": {
+    "README.md": {
+      "sha256": "70503373b79796203484cb516173f36f31761814e7a2664603026eec994191f0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Real.Sqrt\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Combinatorics.SimpleGraph.DegreeSum\nimport Mathlib.Combinatorics.SimpleGraph.LineGraph\nimport Mathlib.Data.Fintype.BigOperators\n\nopen scoped BigOperators\n\n/-- The degree of a vertex, using the finite type of its neighbors. -/\nprivate noncomputable def IlicSimpleLineGraph.degree {V : Type} [Fintype V]\n    (G : SimpleGraph V) (u : V) : ℕ :=\n  @SimpleGraph.degree V G u (Fintype.ofFinite _)\n\n/-- The Randić index, summed over unordered edges using degrees in the graph itself. -/\nnoncomputable def IlicSimpleLineGraph.randic {V : Type} [Fintype V]\n    (G : SimpleGraph V) : ℝ := by\n  classical\n  exact ∑ e ∈ G.edgeFinset,\n    Sym2.lift ⟨fun u v : V =>\n      1 / Real.sqrt ((IlicSimpleLineGraph.degree G u : ℝ) * IlicSimpleLineGraph.degree G v),\n      fun u v => congrArg (fun t : ℝ => 1 / Real.sqrt t)\n        (mul_comm (IlicSimpleLineGraph.degree G u : ℝ) (IlicSimpleLineGraph.degree G v))⟩ e\n\n/-- Ilić, arXiv:2612.04870v1, page 5, Problem 3.5, second question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (F : SimpleGraph V),\n    letI := Fintype.ofFinite F.edgeSet\n    F.Connected → 2 ≤ Fintype.card F.edgeSet →\n      (Fintype.card F.edgeSet : ℝ) / 4 < IlicSimpleLineGraph.randic F.lineGraph\n",
+    "state": "preparing",
+    "target_digest": "513ef3083e0ec2b6cf5183a660471adca783ebcfb0cc656a2ceb501ffb17e5a1"
+  },
+  "target_id": "proposition"
+}
